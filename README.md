@@ -6,6 +6,14 @@
 
 <p align="center">A clean little macOS app for saving videos and audio from YouTube, Instagram, Facebook, Pinterest, Vimeo, TikTok, X and 1,000+ other sites.<br>Built for editors and creatives who collect references in bulk.</p>
 
+<p align="center">
+  <a href="https://github.com/nguyenanhnawork-blip/grabby/releases/latest"><b>Download for macOS</b></a>
+</p>
+
+<p align="center">
+  <img src="assets/screenshot.jpg" width="680" alt="Grabby downloading a batch of videos">
+</p>
+
 ---
 
 ## Features
@@ -21,15 +29,23 @@
 ## Requirements
 
 - macOS 12 or later (Apple Silicon or Intel)
-- [Homebrew](https://brew.sh) with `yt-dlp` and `ffmpeg`
-- Xcode Command Line Tools (for `swiftc` and `python3`)
+- [Homebrew](https://brew.sh) with `yt-dlp` and `ffmpeg` (Homebrew’s `yt-dlp` also installs the Python that Grabby uses)
+- To build from source: Xcode Command Line Tools (`xcode-select --install`)
 
-```bash
-xcode-select --install
-brew install yt-dlp ffmpeg
-```
+## Install
 
-## Build & install
+### Option A: download the app
+
+1. Install the download engine (one time):
+   ```bash
+   brew install yt-dlp ffmpeg
+   ```
+2. Download **Grabby.zip** from the [latest release](https://github.com/nguyenanhnawork-blip/grabby/releases/latest), unzip it, and move **Grabby.app** to **Applications**.
+3. The app isn’t notarized by Apple, so the first launch is blocked. Allow it once in either of two ways:
+   - Open **System Settings → Privacy & Security**, scroll down, and click **Open Anyway** next to Grabby, or
+   - run `xattr -dr com.apple.quarantine /Applications/Grabby.app` in Terminal.
+
+### Option B: build from source
 
 ```bash
 git clone https://github.com/nguyenanhnawork-blip/grabby.git
